@@ -1,0 +1,4 @@
+side,file_name,row_num,business_date,transaction_id,amount_minor,currency,status,keyed,rules
+source,tests\fixtures\source.csv,4,2026-01-15,D,3000,CAD,POSTED,True,COUNTERPART_EXCLUDED
+target,tests\fixtures\target.csv,3,2026-01-15,D,3000,CAD,POSTED,True,DUPLICATE_KEY
+target,tests\fixtures\target.csv,4,2026-01-15,D,3000,CAD,POSTED,True,DUPLICATE_KEY

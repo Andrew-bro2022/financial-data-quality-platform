@@ -1,0 +1,347 @@
+{
+  "classified": [
+    [
+      "source",
+      1,
+      "2026-01-15",
+      "0007",
+      -150,
+      "USD",
+      []
+    ],
+    [
+      "source",
+      2,
+      "2026-01-15",
+      "A",
+      0,
+      "CAD",
+      []
+    ],
+    [
+      "source",
+      3,
+      "2026-01-15",
+      "B",
+      5,
+      "USD",
+      []
+    ],
+    [
+      "source",
+      4,
+      "2026-01-15",
+      "C",
+      99,
+      "CAD",
+      [
+        "COUNTERPART_EXCLUDED"
+      ]
+    ],
+    [
+      "source",
+      5,
+      "2026-01-15",
+      null,
+      30,
+      null,
+      [
+        "INVALID_TRANSACTION_ID",
+        "INVALID_CURRENCY"
+      ]
+    ],
+    [
+      "source",
+      6,
+      "2026-01-15",
+      "D",
+      9223372036854775807,
+      "CAD",
+      []
+    ],
+    [
+      "target",
+      1,
+      "2026-01-15",
+      "0007",
+      -150,
+      "USD",
+      []
+    ],
+    [
+      "target",
+      2,
+      "2026-01-15",
+      "A",
+      -100,
+      "CAD",
+      []
+    ],
+    [
+      "target",
+      3,
+      "2026-01-15",
+      "B",
+      10,
+      "CAD",
+      []
+    ],
+    [
+      "target",
+      4,
+      "2026-01-15",
+      "C",
+      99,
+      "CAD",
+      [
+        "DUPLICATE_KEY"
+      ]
+    ],
+    [
+      "target",
+      5,
+      "2026-01-15",
+      "C",
+      null,
+      "CAD",
+      [
+        "INVALID_AMOUNT",
+        "INVALID_STATUS",
+        "DUPLICATE_KEY"
+      ]
+    ],
+    [
+      "target",
+      6,
+      "2026-01-15",
+      "D",
+      -9223372036854775808,
+      "CAD",
+      []
+    ]
+  ],
+  "comparison": [
+    [
+      "2026-01-15",
+      "0007",
+      1,
+      1,
+      "USD",
+      "USD",
+      "REVERSED",
+      "REVERSED",
+      -150,
+      -150,
+      0,
+      []
+    ],
+    [
+      "2026-01-15",
+      "A",
+      2,
+      2,
+      "CAD",
+      "CAD",
+      "POSTED",
+      "REVERSED",
+      0,
+      -100,
+      -100,
+      [
+        "STATUS_MISMATCH",
+        "AMOUNT_MISMATCH"
+      ]
+    ],
+    [
+      "2026-01-15",
+      "B",
+      3,
+      3,
+      "USD",
+      "CAD",
+      "POSTED",
+      "POSTED",
+      5,
+      10,
+      null,
+      [
+        "CURRENCY_MISMATCH"
+      ]
+    ],
+    [
+      "2026-01-15",
+      "D",
+      6,
+      6,
+      "CAD",
+      "CAD",
+      "POSTED",
+      "POSTED",
+      9223372036854775807,
+      -9223372036854775808,
+      -18446744073709551615,
+      [
+        "AMOUNT_MISMATCH"
+      ]
+    ]
+  ],
+  "exceptions": [
+    [
+      "2026-01-15",
+      "A",
+      2,
+      2,
+      -100,
+      "AMOUNT_MISMATCH"
+    ],
+    [
+      "2026-01-15",
+      "A",
+      2,
+      2,
+      -100,
+      "STATUS_MISMATCH"
+    ],
+    [
+      "2026-01-15",
+      "B",
+      3,
+      3,
+      null,
+      "CURRENCY_MISMATCH"
+    ],
+    [
+      "2026-01-15",
+      "C",
+      4,
+      null,
+      null,
+      "COUNTERPART_EXCLUDED"
+    ],
+    [
+      "2026-01-15",
+      "C",
+      null,
+      4,
+      null,
+      "DUPLICATE_KEY"
+    ],
+    [
+      "2026-01-15",
+      "C",
+      null,
+      5,
+      null,
+      "DUPLICATE_KEY"
+    ],
+    [
+      "2026-01-15",
+      "C",
+      null,
+      5,
+      null,
+      "INVALID_AMOUNT"
+    ],
+    [
+      "2026-01-15",
+      "C",
+      null,
+      5,
+      null,
+      "INVALID_STATUS"
+    ],
+    [
+      "2026-01-15",
+      "D",
+      6,
+      6,
+      -18446744073709551615,
+      "AMOUNT_MISMATCH"
+    ],
+    [
+      "2026-01-15",
+      null,
+      5,
+      null,
+      null,
+      "INVALID_CURRENCY"
+    ],
+    [
+      "2026-01-15",
+      null,
+      5,
+      null,
+      null,
+      "INVALID_TRANSACTION_ID"
+    ]
+  ],
+  "controls": [
+    {
+      "side": "source",
+      "currency": "CAD",
+      "raw_rows": 3,
+      "comparable_rows": 2,
+      "quarantined_rows": 1,
+      "unsummable_rows": 0,
+      "raw_minor": 9223372036854775906,
+      "comparable_minor": 9223372036854775807,
+      "quarantined_minor": 99,
+      "balanced": true
+    },
+    {
+      "side": "source",
+      "currency": "USD",
+      "raw_rows": 2,
+      "comparable_rows": 2,
+      "quarantined_rows": 0,
+      "unsummable_rows": 0,
+      "raw_minor": -145,
+      "comparable_minor": -145,
+      "quarantined_minor": 0,
+      "balanced": true
+    },
+    {
+      "side": "source",
+      "currency": null,
+      "raw_rows": 1,
+      "comparable_rows": 0,
+      "quarantined_rows": 1,
+      "unsummable_rows": 1,
+      "raw_minor": 0,
+      "comparable_minor": 0,
+      "quarantined_minor": 0,
+      "balanced": true
+    },
+    {
+      "side": "target",
+      "currency": "CAD",
+      "raw_rows": 5,
+      "comparable_rows": 3,
+      "quarantined_rows": 2,
+      "unsummable_rows": 1,
+      "raw_minor": -9223372036854775799,
+      "comparable_minor": -9223372036854775898,
+      "quarantined_minor": 99,
+      "balanced": true
+    },
+    {
+      "side": "target",
+      "currency": "USD",
+      "raw_rows": 1,
+      "comparable_rows": 1,
+      "quarantined_rows": 0,
+      "unsummable_rows": 0,
+      "raw_minor": -150,
+      "comparable_minor": -150,
+      "quarantined_minor": 0,
+      "balanced": true
+    }
+  ],
+  "metrics": {
+    "compared_keys": 4,
+    "matched_keys": 1,
+    "mismatched_keys": 3,
+    "exception_keys": 4,
+    "unkeyed_rows": 1
+  }
+}

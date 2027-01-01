@@ -1,0 +1,6 @@
+batch_id,transaction_id,source_row,target_row,source_unit,target_unit,source_status,target_status,source_minor,target_minor,delta_minor,delta_currency,is_match
+a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff,A,1,1,CAD,CAD,POSTED,POSTED,10000,10000,0,CAD,true
+a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff,B,2,2,CAD,CAD,POSTED,POSTED,5000,4500,-500,CAD,false
+a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff,C,3,,CAD,,POSTED,,2000,,-2000,CAD,false
+a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff,E,5,5,CAD,CAD,POSTED,POSTED,4000,4000,0,CAD,true
+a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff,F,,6,,CAD,,POSTED,,2500,2500,CAD,false

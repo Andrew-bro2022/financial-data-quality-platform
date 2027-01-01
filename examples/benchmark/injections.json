@@ -1,0 +1,507 @@
+{
+  "seed": 20260115,
+  "source_rows": 100000,
+  "target_rows": 100020,
+  "injections": [
+    {
+      "case": "plus",
+      "transaction_id": "000000000026",
+      "source_row": 26
+    },
+    {
+      "case": "missing",
+      "transaction_id": "000000000981",
+      "source_row": 981
+    },
+    {
+      "case": "decimal",
+      "transaction_id": "000000003451",
+      "source_row": 3451
+    },
+    {
+      "case": "decimal",
+      "transaction_id": "000000005760",
+      "source_row": 5760
+    },
+    {
+      "case": "multi",
+      "transaction_id": "000000009779",
+      "source_row": 9779
+    },
+    {
+      "case": "plus",
+      "transaction_id": "000000010215",
+      "source_row": 10215
+    },
+    {
+      "case": "currency",
+      "transaction_id": "000000010965",
+      "source_row": 10965
+    },
+    {
+      "case": "decimal",
+      "transaction_id": "000000011065",
+      "source_row": 11065
+    },
+    {
+      "case": "plus",
+      "transaction_id": "000000011231",
+      "source_row": 11231
+    },
+    {
+      "case": "missing",
+      "transaction_id": "000000012910",
+      "source_row": 12910
+    },
+    {
+      "case": "currency",
+      "transaction_id": "000000013505",
+      "source_row": 13505
+    },
+    {
+      "case": "status",
+      "transaction_id": "000000014760",
+      "source_row": 14760
+    },
+    {
+      "case": "decimal",
+      "transaction_id": "000000014806",
+      "source_row": 14806
+    },
+    {
+      "case": "missing",
+      "transaction_id": "000000015285",
+      "source_row": 15285
+    },
+    {
+      "case": "currency",
+      "transaction_id": "000000016446",
+      "source_row": 16446
+    },
+    {
+      "case": "missing",
+      "transaction_id": "000000018637",
+      "source_row": 18637
+    },
+    {
+      "case": "plus",
+      "transaction_id": "000000018663",
+      "source_row": 18663
+    },
+    {
+      "case": "decimal",
+      "transaction_id": "000000019190",
+      "source_row": 19190
+    },
+    {
+      "case": "currency",
+      "transaction_id": "000000020173",
+      "source_row": 20173
+    },
+    {
+      "case": "decimal",
+      "transaction_id": "000000020896",
+      "source_row": 20896
+    },
+    {
+      "case": "minus",
+      "transaction_id": "000000021964",
+      "source_row": 21964
+    },
+    {
+      "case": "status",
+      "transaction_id": "000000024014",
+      "source_row": 24014
+    },
+    {
+      "case": "missing",
+      "transaction_id": "000000024350",
+      "source_row": 24350
+    },
+    {
+      "case": "multi",
+      "transaction_id": "000000026355",
+      "source_row": 26355
+    },
+    {
+      "case": "missing",
+      "transaction_id": "000000026452",
+      "source_row": 26452
+    },
+    {
+      "case": "decimal",
+      "transaction_id": "000000026632",
+      "source_row": 26632
+    },
+    {
+      "case": "status",
+      "transaction_id": "000000026686",
+      "source_row": 26686
+    },
+    {
+      "case": "missing",
+      "transaction_id": "000000027764",
+      "source_row": 27764
+    },
+    {
+      "case": "plus",
+      "transaction_id": "000000029231",
+      "source_row": 29231
+    },
+    {
+      "case": "status",
+      "transaction_id": "000000030002",
+      "source_row": 30002
+    },
+    {
+      "case": "plus",
+      "transaction_id": "000000032696",
+      "source_row": 32696
+    },
+    {
+      "case": "duplicate",
+      "transaction_id": "000000034516",
+      "source_row": 34516
+    },
+    {
+      "case": "multi",
+      "transaction_id": "000000034874",
+      "source_row": 34874
+    },
+    {
+      "case": "minus",
+      "transaction_id": "000000035487",
+      "source_row": 35487
+    },
+    {
+      "case": "decimal",
+      "transaction_id": "000000036435",
+      "source_row": 36435
+    },
+    {
+      "case": "minus",
+      "transaction_id": "000000038249",
+      "source_row": 38249
+    },
+    {
+      "case": "multi",
+      "transaction_id": "000000039281",
+      "source_row": 39281
+    },
+    {
+      "case": "multi",
+      "transaction_id": "000000039489",
+      "source_row": 39489
+    },
+    {
+      "case": "currency",
+      "transaction_id": "000000039665",
+      "source_row": 39665
+    },
+    {
+      "case": "minus",
+      "transaction_id": "000000041018",
+      "source_row": 41018
+    },
+    {
+      "case": "duplicate",
+      "transaction_id": "000000041981",
+      "source_row": 41981
+    },
+    {
+      "case": "duplicate",
+      "transaction_id": "000000042671",
+      "source_row": 42671
+    },
+    {
+      "case": "multi",
+      "transaction_id": "000000042976",
+      "source_row": 42976
+    },
+    {
+      "case": "multi",
+      "transaction_id": "000000046814",
+      "source_row": 46814
+    },
+    {
+      "case": "duplicate",
+      "transaction_id": "000000048038",
+      "source_row": 48038
+    },
+    {
+      "case": "minus",
+      "transaction_id": "000000052582",
+      "source_row": 52582
+    },
+    {
+      "case": "minus",
+      "transaction_id": "000000055230",
+      "source_row": 55230
+    },
+    {
+      "case": "decimal",
+      "transaction_id": "000000057809",
+      "source_row": 57809
+    },
+    {
+      "case": "minus",
+      "transaction_id": "000000060203",
+      "source_row": 60203
+    },
+    {
+      "case": "plus",
+      "transaction_id": "000000060708",
+      "source_row": 60708
+    },
+    {
+      "case": "duplicate",
+      "transaction_id": "000000062612",
+      "source_row": 62612
+    },
+    {
+      "case": "minus",
+      "transaction_id": "000000063846",
+      "source_row": 63846
+    },
+    {
+      "case": "duplicate",
+      "transaction_id": "000000066179",
+      "source_row": 66179
+    },
+    {
+      "case": "currency",
+      "transaction_id": "000000066286",
+      "source_row": 66286
+    },
+    {
+      "case": "duplicate",
+      "transaction_id": "000000070179",
+      "source_row": 70179
+    },
+    {
+      "case": "missing",
+      "transaction_id": "000000070543",
+      "source_row": 70543
+    },
+    {
+      "case": "multi",
+      "transaction_id": "000000071423",
+      "source_row": 71423
+    },
+    {
+      "case": "minus",
+      "transaction_id": "000000073851",
+      "source_row": 73851
+    },
+    {
+      "case": "currency",
+      "transaction_id": "000000074732",
+      "source_row": 74732
+    },
+    {
+      "case": "duplicate",
+      "transaction_id": "000000075704",
+      "source_row": 75704
+    },
+    {
+      "case": "multi",
+      "transaction_id": "000000075992",
+      "source_row": 75992
+    },
+    {
+      "case": "missing",
+      "transaction_id": "000000078358",
+      "source_row": 78358
+    },
+    {
+      "case": "multi",
+      "transaction_id": "000000080701",
+      "source_row": 80701
+    },
+    {
+      "case": "missing",
+      "transaction_id": "000000081148",
+      "source_row": 81148
+    },
+    {
+      "case": "plus",
+      "transaction_id": "000000081720",
+      "source_row": 81720
+    },
+    {
+      "case": "minus",
+      "transaction_id": "000000082055",
+      "source_row": 82055
+    },
+    {
+      "case": "plus",
+      "transaction_id": "000000082117",
+      "source_row": 82117
+    },
+    {
+      "case": "currency",
+      "transaction_id": "000000084459",
+      "source_row": 84459
+    },
+    {
+      "case": "duplicate",
+      "transaction_id": "000000085747",
+      "source_row": 85747
+    },
+    {
+      "case": "currency",
+      "transaction_id": "000000086431",
+      "source_row": 86431
+    },
+    {
+      "case": "plus",
+      "transaction_id": "000000086840",
+      "source_row": 86840
+    },
+    {
+      "case": "duplicate",
+      "transaction_id": "000000086970",
+      "source_row": 86970
+    },
+    {
+      "case": "decimal",
+      "transaction_id": "000000087360",
+      "source_row": 87360
+    },
+    {
+      "case": "currency",
+      "transaction_id": "000000087950",
+      "source_row": 87950
+    },
+    {
+      "case": "status",
+      "transaction_id": "000000088488",
+      "source_row": 88488
+    },
+    {
+      "case": "status",
+      "transaction_id": "000000092381",
+      "source_row": 92381
+    },
+    {
+      "case": "status",
+      "transaction_id": "000000093565",
+      "source_row": 93565
+    },
+    {
+      "case": "status",
+      "transaction_id": "000000093662",
+      "source_row": 93662
+    },
+    {
+      "case": "status",
+      "transaction_id": "000000093776",
+      "source_row": 93776
+    },
+    {
+      "case": "status",
+      "transaction_id": "000000095541",
+      "source_row": 95541
+    },
+    {
+      "case": "extra",
+      "transaction_id": "X00000000000",
+      "target_row": 100001
+    },
+    {
+      "case": "blank_id",
+      "transaction_id": "",
+      "target_row": 100002
+    },
+    {
+      "case": "extra",
+      "transaction_id": "X00000000001",
+      "target_row": 100003
+    },
+    {
+      "case": "blank_id",
+      "transaction_id": "",
+      "target_row": 100004
+    },
+    {
+      "case": "extra",
+      "transaction_id": "X00000000002",
+      "target_row": 100005
+    },
+    {
+      "case": "blank_id",
+      "transaction_id": "",
+      "target_row": 100006
+    },
+    {
+      "case": "extra",
+      "transaction_id": "X00000000003",
+      "target_row": 100007
+    },
+    {
+      "case": "blank_id",
+      "transaction_id": "",
+      "target_row": 100008
+    },
+    {
+      "case": "extra",
+      "transaction_id": "X00000000004",
+      "target_row": 100009
+    },
+    {
+      "case": "blank_id",
+      "transaction_id": "",
+      "target_row": 100010
+    },
+    {
+      "case": "extra",
+      "transaction_id": "X00000000005",
+      "target_row": 100011
+    },
+    {
+      "case": "blank_id",
+      "transaction_id": "",
+      "target_row": 100012
+    },
+    {
+      "case": "extra",
+      "transaction_id": "X00000000006",
+      "target_row": 100013
+    },
+    {
+      "case": "blank_id",
+      "transaction_id": "",
+      "target_row": 100014
+    },
+    {
+      "case": "extra",
+      "transaction_id": "X00000000007",
+      "target_row": 100015
+    },
+    {
+      "case": "blank_id",
+      "transaction_id": "",
+      "target_row": 100016
+    },
+    {
+      "case": "extra",
+      "transaction_id": "X00000000008",
+      "target_row": 100017
+    },
+    {
+      "case": "blank_id",
+      "transaction_id": "",
+      "target_row": 100018
+    },
+    {
+      "case": "extra",
+      "transaction_id": "X00000000009",
+      "target_row": 100019
+    },
+    {
+      "case": "blank_id",
+      "transaction_id": "",
+      "target_row": 100020
+    }
+  ]
+}

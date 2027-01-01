@@ -1,0 +1,544 @@
+{
+  "name": "Daily Controls",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-CA",
+    "tables": [
+      {
+        "name": "Revisions",
+        "columns": [
+          {
+            "name": "business_date",
+            "dataType": "string",
+            "sourceColumn": "business_date",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "compared_keys",
+            "dataType": "int64",
+            "sourceColumn": "compared_keys",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "matched_keys",
+            "dataType": "int64",
+            "sourceColumn": "matched_keys",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "mismatched_keys",
+            "dataType": "int64",
+            "sourceColumn": "mismatched_keys",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "exception_keys",
+            "dataType": "int64",
+            "sourceColumn": "exception_keys",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "unkeyed_rows",
+            "dataType": "int64",
+            "sourceColumn": "unkeyed_rows",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "batch_status",
+            "dataType": "string",
+            "sourceColumn": "batch_status",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Revision",
+            "dataType": "string",
+            "sourceColumn": "Revision",
+            "summarizeBy": "none",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Exact matches",
+            "expression": "SUM('Revisions'[matched_keys])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Exception keys",
+            "expression": "SUM('Revisions'[exception_keys])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Unkeyed rows",
+            "expression": "SUM('Revisions'[unkeyed_rows])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Revisions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [business_date = nullable text, batch_id = nullable text, compared_keys = nullable number, matched_keys = nullable number, mismatched_keys = nullable number, exception_keys = nullable number, unkeyed_rows = nullable number, batch_status = nullable text, Revision = nullable text], {",
+                "    {\"2026-01-15\", \"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", 5, 2, 3, 4, 0, \"FAIL\", \"01  Original\"},",
+                "    {\"2026-01-15\", \"593f99ef9aee3e020d576636833baf7765bcef96ab24a0756159f411f05a326b\", 5, 5, 0, 0, 0, \"PASS\", \"02  Repaired\"}",
+                "})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Controls",
+        "columns": [
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "side",
+            "dataType": "string",
+            "sourceColumn": "side",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "currency",
+            "dataType": "string",
+            "sourceColumn": "currency",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "raw_rows",
+            "dataType": "int64",
+            "sourceColumn": "raw_rows",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "comparable_rows",
+            "dataType": "int64",
+            "sourceColumn": "comparable_rows",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "quarantined_rows",
+            "dataType": "int64",
+            "sourceColumn": "quarantined_rows",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "unsummable_rows",
+            "dataType": "int64",
+            "sourceColumn": "unsummable_rows",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "raw_minor",
+            "dataType": "int64",
+            "sourceColumn": "raw_minor",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "comparable_minor",
+            "dataType": "int64",
+            "sourceColumn": "comparable_minor",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "quarantined_minor",
+            "dataType": "int64",
+            "sourceColumn": "quarantined_minor",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "balanced",
+            "dataType": "string",
+            "sourceColumn": "balanced",
+            "summarizeBy": "none",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Quarantined rows",
+            "expression": "SUM('Controls'[quarantined_rows])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Raw source",
+            "expression": "IF(HASONEVALUE('Revisions'[batch_id]) && NOT ISBLANK(SELECTEDVALUE('Controls'[currency])), DIVIDE(COALESCE(CALCULATE(SUM('Controls'[raw_minor]), 'Controls'[side] = \"source\"), 0), 100))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Raw target",
+            "expression": "IF(HASONEVALUE('Revisions'[batch_id]) && NOT ISBLANK(SELECTEDVALUE('Controls'[currency])), DIVIDE(COALESCE(CALCULATE(SUM('Controls'[raw_minor]), 'Controls'[side] = \"target\"), 0), 100))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Raw delta",
+            "expression": "IF(HASONEVALUE('Revisions'[batch_id]) && NOT ISBLANK(SELECTEDVALUE('Controls'[currency])), DIVIDE(COALESCE(CALCULATE(SUM('Controls'[raw_minor]), 'Controls'[side] = \"target\"), 0) - COALESCE(CALCULATE(SUM('Controls'[raw_minor]), 'Controls'[side] = \"source\"), 0), 100))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Comparable source",
+            "expression": "IF(HASONEVALUE('Revisions'[batch_id]) && NOT ISBLANK(SELECTEDVALUE('Controls'[currency])), DIVIDE(COALESCE(CALCULATE(SUM('Controls'[comparable_minor]), 'Controls'[side] = \"source\"), 0), 100))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Comparable target",
+            "expression": "IF(HASONEVALUE('Revisions'[batch_id]) && NOT ISBLANK(SELECTEDVALUE('Controls'[currency])), DIVIDE(COALESCE(CALCULATE(SUM('Controls'[comparable_minor]), 'Controls'[side] = \"target\"), 0), 100))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Comparable delta",
+            "expression": "IF(HASONEVALUE('Revisions'[batch_id]) && NOT ISBLANK(SELECTEDVALUE('Controls'[currency])), DIVIDE(COALESCE(CALCULATE(SUM('Controls'[comparable_minor]), 'Controls'[side] = \"target\"), 0) - COALESCE(CALCULATE(SUM('Controls'[comparable_minor]), 'Controls'[side] = \"source\"), 0), 100))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Quarantined source",
+            "expression": "IF(HASONEVALUE('Revisions'[batch_id]) && NOT ISBLANK(SELECTEDVALUE('Controls'[currency])), DIVIDE(COALESCE(CALCULATE(SUM('Controls'[quarantined_minor]), 'Controls'[side] = \"source\"), 0), 100))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Quarantined target",
+            "expression": "IF(HASONEVALUE('Revisions'[batch_id]) && NOT ISBLANK(SELECTEDVALUE('Controls'[currency])), DIVIDE(COALESCE(CALCULATE(SUM('Controls'[quarantined_minor]), 'Controls'[side] = \"target\"), 0), 100))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Quarantined delta",
+            "expression": "IF(HASONEVALUE('Revisions'[batch_id]) && NOT ISBLANK(SELECTEDVALUE('Controls'[currency])), DIVIDE(COALESCE(CALCULATE(SUM('Controls'[quarantined_minor]), 'Controls'[side] = \"target\"), 0) - COALESCE(CALCULATE(SUM('Controls'[quarantined_minor]), 'Controls'[side] = \"source\"), 0), 100))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Controls",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [batch_id = nullable text, side = nullable text, currency = nullable text, raw_rows = nullable number, comparable_rows = nullable number, quarantined_rows = nullable number, unsummable_rows = nullable number, raw_minor = nullable number, comparable_minor = nullable number, quarantined_minor = nullable number, balanced = nullable text], {",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"source\", \"CAD\", 5, 4, 1, 0, 24000, 21000, 3000, \"true\"},",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"target\", \"CAD\", 6, 4, 2, 0, 27000, 21000, 6000, \"true\"},",
+                "    {\"593f99ef9aee3e020d576636833baf7765bcef96ab24a0756159f411f05a326b\", \"source\", \"CAD\", 5, 5, 0, 0, 24000, 24000, 0, \"true\"},",
+                "    {\"593f99ef9aee3e020d576636833baf7765bcef96ab24a0756159f411f05a326b\", \"target\", \"CAD\", 5, 5, 0, 0, 24000, 24000, 0, \"true\"}",
+                "})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Comparison",
+        "columns": [
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "transaction_id",
+            "dataType": "string",
+            "sourceColumn": "transaction_id",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "source_row",
+            "dataType": "int64",
+            "sourceColumn": "source_row",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "target_row",
+            "dataType": "int64",
+            "sourceColumn": "target_row",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "source_unit",
+            "dataType": "string",
+            "sourceColumn": "source_unit",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "target_unit",
+            "dataType": "string",
+            "sourceColumn": "target_unit",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "source_status",
+            "dataType": "string",
+            "sourceColumn": "source_status",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "target_status",
+            "dataType": "string",
+            "sourceColumn": "target_status",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "source_minor",
+            "dataType": "string",
+            "sourceColumn": "source_minor",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "target_minor",
+            "dataType": "string",
+            "sourceColumn": "target_minor",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "delta_minor",
+            "dataType": "string",
+            "sourceColumn": "delta_minor",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "delta_currency",
+            "dataType": "string",
+            "sourceColumn": "delta_currency",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "is_match",
+            "dataType": "string",
+            "sourceColumn": "is_match",
+            "summarizeBy": "none",
+            "isHidden": false
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "Comparison",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [batch_id = nullable text, transaction_id = nullable text, source_row = nullable number, target_row = nullable number, source_unit = nullable text, target_unit = nullable text, source_status = nullable text, target_status = nullable text, source_minor = nullable text, target_minor = nullable text, delta_minor = nullable text, delta_currency = nullable text, is_match = nullable text], {",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"A\", 1, 1, \"CAD\", \"CAD\", \"POSTED\", \"POSTED\", \"10000\", \"10000\", \"0\", \"CAD\", \"true\"},",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"B\", 2, 2, \"CAD\", \"CAD\", \"POSTED\", \"POSTED\", \"5000\", \"4500\", \"-500\", \"CAD\", \"false\"},",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"C\", 3, null, \"CAD\", null, \"POSTED\", null, \"2000\", null, \"-2000\", \"CAD\", \"false\"},",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"E\", 5, 5, \"CAD\", \"CAD\", \"POSTED\", \"POSTED\", \"4000\", \"4000\", \"0\", \"CAD\", \"true\"},",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"F\", null, 6, null, \"CAD\", null, \"POSTED\", null, \"2500\", \"2500\", \"CAD\", \"false\"},",
+                "    {\"593f99ef9aee3e020d576636833baf7765bcef96ab24a0756159f411f05a326b\", \"A\", 1, 1, \"CAD\", \"CAD\", \"POSTED\", \"POSTED\", \"10000\", \"10000\", \"0\", \"CAD\", \"true\"},",
+                "    {\"593f99ef9aee3e020d576636833baf7765bcef96ab24a0756159f411f05a326b\", \"B\", 2, 2, \"CAD\", \"CAD\", \"POSTED\", \"POSTED\", \"5000\", \"5000\", \"0\", \"CAD\", \"true\"},",
+                "    {\"593f99ef9aee3e020d576636833baf7765bcef96ab24a0756159f411f05a326b\", \"C\", 3, 3, \"CAD\", \"CAD\", \"POSTED\", \"POSTED\", \"2000\", \"2000\", \"0\", \"CAD\", \"true\"},",
+                "    {\"593f99ef9aee3e020d576636833baf7765bcef96ab24a0756159f411f05a326b\", \"D\", 4, 4, \"CAD\", \"CAD\", \"POSTED\", \"POSTED\", \"3000\", \"3000\", \"0\", \"CAD\", \"true\"},",
+                "    {\"593f99ef9aee3e020d576636833baf7765bcef96ab24a0756159f411f05a326b\", \"E\", 5, 5, \"CAD\", \"CAD\", \"POSTED\", \"POSTED\", \"4000\", \"4000\", \"0\", \"CAD\", \"true\"}",
+                "})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Evidence",
+        "columns": [
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "rule",
+            "dataType": "string",
+            "sourceColumn": "rule",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "business_date",
+            "dataType": "string",
+            "sourceColumn": "business_date",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "transaction_id",
+            "dataType": "string",
+            "sourceColumn": "transaction_id",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "source_file",
+            "dataType": "string",
+            "sourceColumn": "source_file",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "source_row",
+            "dataType": "int64",
+            "sourceColumn": "source_row",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "source_amount_minor",
+            "dataType": "string",
+            "sourceColumn": "source_amount_minor",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "source_currency",
+            "dataType": "string",
+            "sourceColumn": "source_currency",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "source_status",
+            "dataType": "string",
+            "sourceColumn": "source_status",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "target_file",
+            "dataType": "string",
+            "sourceColumn": "target_file",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "target_row",
+            "dataType": "int64",
+            "sourceColumn": "target_row",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "target_amount_minor",
+            "dataType": "string",
+            "sourceColumn": "target_amount_minor",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "target_currency",
+            "dataType": "string",
+            "sourceColumn": "target_currency",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "target_status",
+            "dataType": "string",
+            "sourceColumn": "target_status",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "delta_minor",
+            "dataType": "string",
+            "sourceColumn": "delta_minor",
+            "summarizeBy": "none",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Rule hits",
+            "expression": "COALESCE(COUNTROWS('Evidence'), 0)",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Evidence",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [batch_id = nullable text, rule = nullable text, business_date = nullable text, transaction_id = nullable text, source_file = nullable text, source_row = nullable number, source_amount_minor = nullable text, source_currency = nullable text, source_status = nullable text, target_file = nullable text, target_row = nullable number, target_amount_minor = nullable text, target_currency = nullable text, target_status = nullable text, delta_minor = nullable text], {",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"AMOUNT_MISMATCH\", \"2026-01-15\", \"B\", \"tests\\fixtures\\source.csv\", 2, \"5000\", \"CAD\", \"POSTED\", \"tests\\fixtures\\target.csv\", 2, \"4500\", \"CAD\", \"POSTED\", \"-500\"},",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"SOURCE_ONLY\", \"2026-01-15\", \"C\", \"tests\\fixtures\\source.csv\", 3, \"2000\", \"CAD\", \"POSTED\", null, null, null, null, null, \"-2000\"},",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"COUNTERPART_EXCLUDED\", \"2026-01-15\", \"D\", \"tests\\fixtures\\source.csv\", 4, \"3000\", \"CAD\", \"POSTED\", null, null, null, null, null, null},",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"DUPLICATE_KEY\", \"2026-01-15\", \"D\", null, null, null, null, null, \"tests\\fixtures\\target.csv\", 3, \"3000\", \"CAD\", \"POSTED\", null},",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"DUPLICATE_KEY\", \"2026-01-15\", \"D\", null, null, null, null, null, \"tests\\fixtures\\target.csv\", 4, \"3000\", \"CAD\", \"POSTED\", null},",
+                "    {\"a72c7891c9f06d7ad4f5ffbcb850e0f16e92b60afc00897e5a8fb561b37b52ff\", \"TARGET_ONLY\", \"2026-01-15\", \"F\", null, null, null, null, null, \"tests\\fixtures\\target.csv\", 6, \"2500\", \"CAD\", \"POSTED\", \"2500\"}",
+                "})"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "4b12cedb-f243-504b-bb23-182cf31832e2",
+        "fromTable": "Controls",
+        "fromColumn": "batch_id",
+        "toTable": "Revisions",
+        "toColumn": "batch_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "0c15f3c8-4a9c-519c-882a-c82539b504c7",
+        "fromTable": "Comparison",
+        "fromColumn": "batch_id",
+        "toTable": "Revisions",
+        "toColumn": "batch_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "6c906529-30c8-54b6-9588-d5ff93915eb0",
+        "fromTable": "Evidence",
+        "fromColumn": "batch_id",
+        "toTable": "Revisions",
+        "toColumn": "batch_id",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}

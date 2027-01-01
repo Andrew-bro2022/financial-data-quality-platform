@@ -1,0 +1,200 @@
+{
+  "classified": [
+    [
+      "source",
+      1,
+      "2026-01-15",
+      "A",
+      10000,
+      "CAD",
+      []
+    ],
+    [
+      "source",
+      2,
+      "2026-01-15",
+      "B",
+      5000,
+      "CAD",
+      []
+    ],
+    [
+      "source",
+      3,
+      "2026-01-15",
+      "C",
+      2000,
+      "CAD",
+      []
+    ],
+    [
+      "source",
+      4,
+      "2026-01-15",
+      "D",
+      3000,
+      "CAD",
+      []
+    ],
+    [
+      "source",
+      5,
+      "2026-01-15",
+      "E",
+      4000,
+      "CAD",
+      []
+    ],
+    [
+      "target",
+      1,
+      "2026-01-15",
+      "A",
+      10000,
+      "CAD",
+      []
+    ],
+    [
+      "target",
+      2,
+      "2026-01-15",
+      "B",
+      5000,
+      "CAD",
+      []
+    ],
+    [
+      "target",
+      3,
+      "2026-01-15",
+      "C",
+      2000,
+      "CAD",
+      []
+    ],
+    [
+      "target",
+      4,
+      "2026-01-15",
+      "D",
+      3000,
+      "CAD",
+      []
+    ],
+    [
+      "target",
+      5,
+      "2026-01-15",
+      "E",
+      4000,
+      "CAD",
+      []
+    ]
+  ],
+  "comparison": [
+    [
+      "2026-01-15",
+      "A",
+      1,
+      1,
+      "CAD",
+      "CAD",
+      "POSTED",
+      "POSTED",
+      10000,
+      10000,
+      0,
+      []
+    ],
+    [
+      "2026-01-15",
+      "B",
+      2,
+      2,
+      "CAD",
+      "CAD",
+      "POSTED",
+      "POSTED",
+      5000,
+      5000,
+      0,
+      []
+    ],
+    [
+      "2026-01-15",
+      "C",
+      3,
+      3,
+      "CAD",
+      "CAD",
+      "POSTED",
+      "POSTED",
+      2000,
+      2000,
+      0,
+      []
+    ],
+    [
+      "2026-01-15",
+      "D",
+      4,
+      4,
+      "CAD",
+      "CAD",
+      "POSTED",
+      "POSTED",
+      3000,
+      3000,
+      0,
+      []
+    ],
+    [
+      "2026-01-15",
+      "E",
+      5,
+      5,
+      "CAD",
+      "CAD",
+      "POSTED",
+      "POSTED",
+      4000,
+      4000,
+      0,
+      []
+    ]
+  ],
+  "exceptions": [],
+  "controls": [
+    {
+      "side": "source",
+      "currency": "CAD",
+      "raw_rows": 5,
+      "comparable_rows": 5,
+      "quarantined_rows": 0,
+      "unsummable_rows": 0,
+      "raw_minor": 24000,
+      "comparable_minor": 24000,
+      "quarantined_minor": 0,
+      "balanced": true
+    },
+    {
+      "side": "target",
+      "currency": "CAD",
+      "raw_rows": 5,
+      "comparable_rows": 5,
+      "quarantined_rows": 0,
+      "unsummable_rows": 0,
+      "raw_minor": 24000,
+      "comparable_minor": 24000,
+      "quarantined_minor": 0,
+      "balanced": true
+    }
+  ],
+  "metrics": {
+    "compared_keys": 5,
+    "matched_keys": 5,
+    "mismatched_keys": 0,
+    "exception_keys": 0,
+    "unkeyed_rows": 0
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "classified": [
+    [
+      "source",
+      1,
+      "2026-01-15",
+      "A",
+      10000,
+      "CAD",
+      []
+    ],
+    [
+      "source",
+      2,
+      "2026-01-15",
+      "B",
+      5000,
+      "CAD",
+      []
+    ],
+    [
+      "source",
+      3,
+      "2026-01-15",
+      "C",
+      2000,
+      "CAD",
+      []
+    ],
+    [
+      "source",
+      4,
+      "2026-01-15",
+      "D",
+      3000,
+      "CAD",
+      [
+        "COUNTERPART_EXCLUDED"
+      ]
+    ],
+    [
+      "source",
+      5,
+      "2026-01-15",
+      "E",
+      4000,
+      "CAD",
+      []
+    ],
+    [
+      "target",
+      1,
+      "2026-01-15",
+      "A",
+      10000,
+      "CAD",
+      []
+    ],
+    [
+      "target",
+      2,
+      "2026-01-15",
+      "B",
+      4500,
+      "CAD",
+      []
+    ],
+    [
+      "target",
+      3,
+      "2026-01-15",
+      "D",
+      3000,
+      "CAD",
+      [
+        "DUPLICATE_KEY"
+      ]
+    ],
+    [
+      "target",
+      4,
+      "2026-01-15",
+      "D",
+      3000,
+      "CAD",
+      [
+        "DUPLICATE_KEY"
+      ]
+    ],
+    [
+      "target",
+      5,
+      "2026-01-15",
+      "E",
+      4000,
+      "CAD",
+      []
+    ],
+    [
+      "target",
+      6,
+      "2026-01-15",
+      "F",
+      2500,
+      "CAD",
+      []
+    ]
+  ],
+  "comparison": [
+    [
+      "2026-01-15",
+      "A",
+      1,
+      1,
+      "CAD",
+      "CAD",
+      "POSTED",
+      "POSTED",
+      10000,
+      10000,
+      0,
+      []
+    ],
+    [
+      "2026-01-15",
+      "B",
+      2,
+      2,
+      "CAD",
+      "CAD",
+      "POSTED",
+      "POSTED",
+      5000,
+      4500,
+      -500,
+      [
+        "AMOUNT_MISMATCH"
+      ]
+    ],
+    [
+      "2026-01-15",
+      "C",
+      3,
+      null,
+      "CAD",
+      null,
+      "POSTED",
+      null,
+      2000,
+      null,
+      -2000,
+      [
+        "SOURCE_ONLY"
+      ]
+    ],
+    [
+      "2026-01-15",
+      "E",
+      5,
+      5,
+      "CAD",
+      "CAD",
+      "POSTED",
+      "POSTED",
+      4000,
+      4000,
+      0,
+      []
+    ],
+    [
+      "2026-01-15",
+      "F",
+      null,
+      6,
+      null,
+      "CAD",
+      null,
+      "POSTED",
+      null,
+      2500,
+      2500,
+      [
+        "TARGET_ONLY"
+      ]
+    ]
+  ],
+  "exceptions": [
+    [
+      "2026-01-15",
+      "B",
+      2,
+      2,
+      -500,
+      "AMOUNT_MISMATCH"
+    ],
+    [
+      "2026-01-15",
+      "C",
+      3,
+      null,
+      -2000,
+      "SOURCE_ONLY"
+    ],
+    [
+      "2026-01-15",
+      "D",
+      4,
+      null,
+      null,
+      "COUNTERPART_EXCLUDED"
+    ],
+    [
+      "2026-01-15",
+      "D",
+      null,
+      3,
+      null,
+      "DUPLICATE_KEY"
+    ],
+    [
+      "2026-01-15",
+      "D",
+      null,
+      4,
+      null,
+      "DUPLICATE_KEY"
+    ],
+    [
+      "2026-01-15",
+      "F",
+      null,
+      6,
+      2500,
+      "TARGET_ONLY"
+    ]
+  ],
+  "controls": [
+    {
+      "side": "source",
+      "currency": "CAD",
+      "raw_rows": 5,
+      "comparable_rows": 4,
+      "quarantined_rows": 1,
+      "unsummable_rows": 0,
+      "raw_minor": 24000,
+      "comparable_minor": 21000,
+      "quarantined_minor": 3000,
+      "balanced": true
+    },
+    {
+      "side": "target",
+      "currency": "CAD",
+      "raw_rows": 6,
+      "comparable_rows": 4,
+      "quarantined_rows": 2,
+      "unsummable_rows": 0,
+      "raw_minor": 27000,
+      "comparable_minor": 21000,
+      "quarantined_minor": 6000,
+      "balanced": true
+    }
+  ],
+  "metrics": {
+    "compared_keys": 5,
+    "matched_keys": 2,
+    "mismatched_keys": 3,
+    "exception_keys": 4,
+    "unkeyed_rows": 0
+  }
+}

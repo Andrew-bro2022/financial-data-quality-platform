@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$status · Daily reconciliation · $day</title>
+<style>
+:root{color-scheme:light;--ink:#153431;--muted:#506965;--line:#d6e1dc;--green:#006851}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f4f7f5;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1160px,94%);margin:auto}
+header{background:#103b37;color:#fff;padding:30px 0 64px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{color:#b9e4d6;font-weight:650;letter-spacing:.13em;font-size:.76rem;text-transform:uppercase}
+h1{font:normal clamp(2rem,4vw,3.25rem)/1.15 Georgia,serif;margin:20px 0 8px}
+h2{font-size:1.18rem;letter-spacing:-.025em;margin:0}
+header p{margin:5px 0 0;color:#d8ece6}
+strong.badge{font-size:.87rem;padding:5px 14px;letter-spacing:.08em;border-radius:4px}
+.FAIL{background:#ffd9c7;color:#822e10}.PASS{background:#bef2d8;color:#084830}
+main{padding-bottom:40px}
+.metrics{margin-top:-38px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:8px;background:white}
+.metrics div{padding:18px 22px;color:var(--muted)}
+.metrics b{display:block;color:var(--ink);font-size:1.85rem}
+section{margin:30px 0 16px}
+section>p,small,footer{color:var(--muted);font-size:.87rem}
+p{margin:.4em 0}
+.scroll{overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:7px;background:white}
+table{width:100%;border-collapse:collapse;font-size:.875rem}
+th,td{text-align:left;padding:12px 15px;border-bottom:1px solid #e3ebe7;vertical-align:top}
+td{white-space:pre-wrap;overflow-wrap:anywhere}
+th{background:#e6efeb;color:#395651;font-size:.78rem;font-weight:650;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f4faf7}
+#controls td:nth-child(n+3),#controls th:nth-child(n+3),#hits td:last-child,#hits th:last-child{text-align:right}
+#controls tbody tr:nth-child(3n){background:#eff9f2;font-weight:650}
+#hits td:nth-child(2){font:600 .76rem/1.8 Consolas,monospace;color:#8c351a}
+#hits td:nth-child(3),#hits td:nth-child(4){font-size:.83rem}
+#hits td:first-child{font-weight:650}
+label,output{font-size:.86rem}select{padding:8px;border-radius:5px;border:1px solid #93aca6;color:var(--ink);background:white;max-width:100%}
+details{margin:20px 0;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--green);font-weight:650}
+footer{border-top:1px solid var(--line);padding-top:14px;overflow-wrap:anywhere}code{font-size:.83rem}
+@media(max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding:10px 14px}table{min-width:670px}header{padding-top:18px}}
+@media print{header{background:white;color:var(--ink);padding:0 0 40px}header p,.brand{color:var(--ink)}.scroll{overflow:visible}table{font-size:9pt}tr{break-inside:avoid}label{display:none}}
+</style>
+<header><div>
+<div class="line brand"><span>Financial data quality &nbsp; / &nbsp; Operations</span><time>$day</time></div>
+<div class="line"><h1>Daily reconciliation</h1><strong class="badge $status">$status</strong></div>
+<p>$message</p>
+</div></header>
+<main>
+<div class="metrics">$metrics</div>
+<section><h2>Control totals</h2>
+<p>Amounts in local currency. Each difference is target minus source.</p>
+$controls
+<p>$counts</p>
+</section>
+<section>
+<div class="line"><h2>Transaction evidence</h2>$filter</div>
+<p>$evidence_note</p>
+$hits
+</section>
+<section><h2>Issue history</h2><p>$history</p>$episodes</section>
+<details><summary>Input files and SHA-256 checksums</summary>$sources</details>
+<footer>Run <code>$run_id</code> &nbsp; · &nbsp; Rules $rules &nbsp; · &nbsp; Processing $version
+<br>Completed $finished &nbsp; · &nbsp; Synthetic data</footer>
+</main>
+<script>
+const filter = document.getElementById("rule");
+if (filter) {
+  const rows = document.querySelectorAll("#hits tbody tr");
+  function applyFilter() {
+    let visible = 0;
+    for (const row of rows) {
+      row.hidden = !!filter.value && row.cells[1].textContent !== filter.value;
+      if (!row.hidden) visible++;
+    }
+    document.getElementById("visible").textContent = visible + " of " + rows.length + " hits";
+  }
+  filter.addEventListener("change", applyFilter);
+  applyFilter();
+}
+</script>
+</html>

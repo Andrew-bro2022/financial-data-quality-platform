@@ -1,0 +1,3 @@
+batch_id,side,currency,raw_rows,comparable_rows,quarantined_rows,unsummable_rows,raw_minor,comparable_minor,quarantined_minor,balanced
+593f99ef9aee3e020d576636833baf7765bcef96ab24a0756159f411f05a326b,source,CAD,5,5,0,0,24000,24000,0,true
+593f99ef9aee3e020d576636833baf7765bcef96ab24a0756159f411f05a326b,target,CAD,5,5,0,0,24000,24000,0,true

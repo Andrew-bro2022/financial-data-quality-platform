@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PASS · Daily reconciliation · 2026-01-15</title>
+<style>
+:root{color-scheme:light;--ink:#153431;--muted:#506965;--line:#d6e1dc;--green:#006851}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f4f7f5;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1160px,94%);margin:auto}
+header{background:#103b37;color:#fff;padding:30px 0 64px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{color:#b9e4d6;font-weight:650;letter-spacing:.13em;font-size:.76rem;text-transform:uppercase}
+h1{font:normal clamp(2rem,4vw,3.25rem)/1.15 Georgia,serif;margin:20px 0 8px}
+h2{font-size:1.18rem;letter-spacing:-.025em;margin:0}
+header p{margin:5px 0 0;color:#d8ece6}
+strong.badge{font-size:.87rem;padding:5px 14px;letter-spacing:.08em;border-radius:4px}
+.FAIL{background:#ffd9c7;color:#822e10}.PASS{background:#bef2d8;color:#084830}
+main{padding-bottom:40px}
+.metrics{margin-top:-38px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:8px;background:white}
+.metrics div{padding:18px 22px;color:var(--muted)}
+.metrics b{display:block;color:var(--ink);font-size:1.85rem}
+section{margin:30px 0 16px}
+section>p,small,footer{color:var(--muted);font-size:.87rem}
+p{margin:.4em 0}
+.scroll{overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:7px;background:white}
+table{width:100%;border-collapse:collapse;font-size:.875rem}
+th,td{text-align:left;padding:12px 15px;border-bottom:1px solid #e3ebe7;vertical-align:top}
+td{white-space:pre-wrap;overflow-wrap:anywhere}
+th{background:#e6efeb;color:#395651;font-size:.78rem;font-weight:650;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f4faf7}
+#controls td:nth-child(n+3),#controls th:nth-child(n+3),#hits td:last-child,#hits th:last-child{text-align:right}
+#controls tbody tr:nth-child(3n){background:#eff9f2;font-weight:650}
+#hits td:nth-child(2){font:600 .76rem/1.8 Consolas,monospace;color:#8c351a}
+#hits td:nth-child(3),#hits td:nth-child(4){font-size:.83rem}
+#hits td:first-child{font-weight:650}
+label,output{font-size:.86rem}select{padding:8px;border-radius:5px;border:1px solid #93aca6;color:var(--ink);background:white;max-width:100%}
+details{margin:20px 0;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--green);font-weight:650}
+footer{border-top:1px solid var(--line);padding-top:14px;overflow-wrap:anywhere}code{font-size:.83rem}
+@media(max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding:10px 14px}table{min-width:670px}header{padding-top:18px}}
+@media print{header{background:white;color:var(--ink);padding:0 0 40px}header p,.brand{color:var(--ink)}.scroll{overflow:visible}table{font-size:9pt}tr{break-inside:avoid}label{display:none}}
+</style>
+<header><div>
+<div class="line brand"><span>Financial data quality &nbsp; / &nbsp; Operations</span><time>2026-01-15</time></div>
+<div class="line"><h1>Daily reconciliation</h1><strong class="badge PASS">PASS</strong></div>
+<p>All comparable keys match. No records were quarantined.</p>
+</div></header>
+<main>
+<div class="metrics"><div>Matched keys<b>5</b></div><div>Exception keys<b>0</b></div><div>Unkeyed rows<b>0</b></div><div>Rule hits<b>0</b></div></div>
+<section><h2>Control totals</h2>
+<p>Amounts in local currency. Each difference is target minus source.</p>
+<div class="scroll" tabindex="0"><table id="controls"><thead><tr><th scope="col">Currency</th><th scope="col">Population</th><th scope="col">Source rows</th><th scope="col">Target rows</th><th scope="col">Source</th><th scope="col">Target</th><th scope="col">Delta</th></tr></thead><tbody><tr><td>CAD</td><td>Raw</td><td>5</td><td>5</td><td>240.00</td><td>240.00</td><td>0.00</td></tr><tr><td>CAD</td><td>Quarantined</td><td>0</td><td>0</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>CAD</td><td>Comparable</td><td>5</td><td>5</td><td>240.00</td><td>240.00</td><td>0.00</td></tr></tbody></table></div>
+<p>Source rows 5 (0 quarantined, 0 unsummable) · Target rows 5 (0 quarantined, 0 unsummable)</p>
+</section>
+<section>
+<div class="line"><h2>Transaction evidence</h2></div>
+<p>No rule hits.</p>
+
+</section>
+<section><h2>Issue history</h2><p>0 open · 0 newly detected · 5 resolved in this run</p><div class="scroll" tabindex="0"><table id="episodes"><thead><tr><th scope="col">Transaction</th><th scope="col">Rule</th><th scope="col">Side</th><th scope="col">First run</th><th scope="col">Resolved run</th></tr></thead><tbody><tr><td>B
+2026-01-15</td><td>AMOUNT_MISMATCH</td><td>both</td><td>20261231T201612248772Z-a191a67f</td><td>20261231T201612593213Z-880d97b3</td></tr><tr><td>D
+2026-01-15</td><td>COUNTERPART_EXCLUDED</td><td>source</td><td>20261231T201612248772Z-a191a67f</td><td>20261231T201612593213Z-880d97b3</td></tr><tr><td>D
+2026-01-15</td><td>DUPLICATE_KEY</td><td>target</td><td>20261231T201612248772Z-a191a67f</td><td>20261231T201612593213Z-880d97b3</td></tr><tr><td>C
+2026-01-15</td><td>SOURCE_ONLY</td><td>source</td><td>20261231T201612248772Z-a191a67f</td><td>20261231T201612593213Z-880d97b3</td></tr><tr><td>F
+2026-01-15</td><td>TARGET_ONLY</td><td>target</td><td>20261231T201612248772Z-a191a67f</td><td>20261231T201612593213Z-880d97b3</td></tr></tbody></table></div></section>
+<details><summary>Input files and SHA-256 checksums</summary><div class="scroll" tabindex="0"><table id="sources"><thead><tr><th scope="col">Side</th><th scope="col">Snapshot</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td>Source</td><td>tests\fixtures\source.csv</td><td>47c87c1fcabf33a5a3fc5b450aa74ebadf78ce62c274ecc9bafa17cad49c33f6</td></tr><tr><td>Target</td><td>tests\fixtures\target_repaired.csv</td><td>47c87c1fcabf33a5a3fc5b450aa74ebadf78ce62c274ecc9bafa17cad49c33f6</td></tr></tbody></table></div></details>
+<footer>Run <code>20261231T201612593213Z-880d97b3</code> &nbsp; · &nbsp; Rules 1 &nbsp; · &nbsp; Processing 0.3.0
+<br>Completed 2026-12-31T20:16:12.769865+00:00 &nbsp; · &nbsp; Synthetic data</footer>
+</main>
+<script>
+const filter = document.getElementById("rule");
+if (filter) {
+  const rows = document.querySelectorAll("#hits tbody tr");
+  function applyFilter() {
+    let visible = 0;
+    for (const row of rows) {
+      row.hidden = !!filter.value && row.cells[1].textContent !== filter.value;
+      if (!row.hidden) visible++;
+    }
+    document.getElementById("visible").textContent = visible + " of " + rows.length + " hits";
+  }
+  filter.addEventListener("change", applyFilter);
+  applyFilter();
+}
+</script>
+</html>

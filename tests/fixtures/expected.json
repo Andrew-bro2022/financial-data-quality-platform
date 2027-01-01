@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "raw_rows": {"source": 5, "target": 6},
+  "comparable_rows": {"source": 4, "target": 4},
+  "quarantined_rows": {"source": 1, "target": 2},
+  "totals_minor": {
+    "CAD": {
+      "raw": {"source": 24000, "target": 27000, "delta": 3000},
+      "comparable": {"source": 21000, "target": 21000, "delta": 0},
+      "quarantined": {"source": 3000, "target": 6000, "delta": 3000}
+    }
+  },
+  "compared_keys": 5,
+  "matched_keys": 2,
+  "mismatched_keys": 3,
+  "exception_keys": 4,
+  "unkeyed_rows": 0
+}

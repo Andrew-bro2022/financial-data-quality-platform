@@ -1,0 +1,29 @@
+name: Reconciliation checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: python -m pip install -r requirements.lock
+      - run: python -m pip check
+      - run: ruff check
+      - run: ruff format --check
+      - name: Run rule, recovery and dbt parity tests
+        run: python -m pytest -q
+      - name: Verify failure and repair
+        run: python run.py demo

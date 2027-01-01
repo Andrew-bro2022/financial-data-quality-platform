@@ -1,0 +1,100 @@
+{
+  "attempt_id": "20261231T201612593213Z-880d97b3",
+  "run_id": "20261231T201612593213Z-880d97b3",
+  "started_at": "2026-12-31T20:16:12.593213+00:00",
+  "business_date": "2026-01-15",
+  "source": "tests\\fixtures\\source.csv",
+  "target": "tests\\fixtures\\target_repaired.csv",
+  "rule_version": "1",
+  "processing_version": "0.3.0",
+  "inputs": {
+    "source": {
+      "file": "tests\\fixtures\\source.csv",
+      "sha256": "47c87c1fcabf33a5a3fc5b450aa74ebadf78ce62c274ecc9bafa17cad49c33f6"
+    },
+    "target": {
+      "file": "tests\\fixtures\\target_repaired.csv",
+      "sha256": "47c87c1fcabf33a5a3fc5b450aa74ebadf78ce62c274ecc9bafa17cad49c33f6"
+    }
+  },
+  "identity": "593f99ef9aee3e020d576636833baf7765bcef96ab24a0756159f411f05a326b",
+  "status": "PASS",
+  "compared_keys": 5,
+  "matched_keys": 5,
+  "mismatched_keys": 0,
+  "exception_keys": 0,
+  "unkeyed_rows": 0,
+  "raw_rows": {
+    "source": 5,
+    "target": 5
+  },
+  "comparable_rows": {
+    "source": 5,
+    "target": 5
+  },
+  "quarantined_rows": {
+    "source": 0,
+    "target": 0
+  },
+  "unsummable_rows": {
+    "source": 0,
+    "target": 0
+  },
+  "unkeyed_rows_by_side": {
+    "source": 0,
+    "target": 0
+  },
+  "rule_hits": {},
+  "controls": [
+    {
+      "side": "source",
+      "currency": "CAD",
+      "raw_rows": 5,
+      "comparable_rows": 5,
+      "quarantined_rows": 0,
+      "unsummable_rows": 0,
+      "raw_minor": 24000,
+      "comparable_minor": 24000,
+      "quarantined_minor": 0,
+      "balanced": true
+    },
+    {
+      "side": "target",
+      "currency": "CAD",
+      "raw_rows": 5,
+      "comparable_rows": 5,
+      "quarantined_rows": 0,
+      "unsummable_rows": 0,
+      "raw_minor": 24000,
+      "comparable_minor": 24000,
+      "quarantined_minor": 0,
+      "balanced": true
+    }
+  ],
+  "totals_minor": {
+    "CAD": {
+      "raw": {
+        "source": 24000,
+        "target": 24000,
+        "delta": 0
+      },
+      "comparable": {
+        "source": 24000,
+        "target": 24000,
+        "delta": 0
+      },
+      "quarantined": {
+        "source": 0,
+        "target": 0,
+        "delta": 0
+      }
+    }
+  },
+  "opened_count": 0,
+  "resolved_count": 5,
+  "open_count": 0,
+  "resolved_from": [
+    "20261231T201612248772Z-a191a67f"
+  ],
+  "finished_at": "2026-12-31T20:16:12.769865+00:00"
+}

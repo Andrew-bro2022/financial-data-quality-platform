@@ -1,0 +1,106 @@
+version: 2
+
+sources:
+  - name: landing
+    schema: main
+    tables:
+      - name: raw
+        description: Original CSV strings, including invalid values, with one-based record lineage.
+        columns:
+          - name: side
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [source, target]
+          - name: row_num
+            data_tests: [not_null]
+      - name: request_context
+        description: One business date and content-based batch identity.
+        columns:
+          - name: business_date
+            data_tests: [not_null, unique]
+          - name: batch_id
+            data_tests: [not_null, unique]
+
+models:
+  - name: staged
+    description: Typed date and integer minor units alongside untouched source fields.
+  - name: classified
+    description: A rule list for every row, including duplicates and excluded counterparts.
+    columns:
+      - name: rules
+        data_tests: [not_null]
+  - name: comparable
+    description: Unique and valid keys on each side after bilateral exclusions.
+    columns:
+      - name: key_id
+        data_tests: [not_null]
+      - name: key_date
+        data_tests: [not_null]
+      - name: amount
+        data_tests: [not_null]
+      - name: unit
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [CAD, USD]
+  - name: quarantine
+    description: All excluded records with original strings and reasons.
+  - name: comparison
+    description: One full outer join result per eligible key.
+    columns:
+      - name: key_id
+        data_tests: [unique, not_null]
+      - name: key_date
+        data_tests: [not_null]
+      - name: source_row
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('comparable')
+                field: row_num
+      - name: target_row
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('comparable')
+                field: row_num
+  - name: exceptions
+    description: One record per rule hit, preserving both side references where present.
+    columns:
+      - name: rule
+        data_tests: [not_null]
+  - name: controls
+    description: Independent counts and signed integer amounts by side and currency.
+  - name: coverage
+    description: Multiset comparison of input references with the joined population.
+  - name: metrics
+    description: Counts of comparable keys, exact matches, mismatches and unkeyed rows.
+  - name: exception_evidence
+    description: Raw evidence and row lineage for each finding.
+  - name: bi_batch
+    columns:
+      - name: batch_id
+        data_tests: [unique, not_null]
+  - name: bi_controls
+    columns:
+      - name: batch_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('bi_batch')
+                field: batch_id
+  - name: bi_transactions
+    columns:
+      - name: transaction_id
+        data_tests: [unique, not_null]
+  - name: bi_findings
+    columns:
+      - name: batch_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('bi_batch')
+                field: batch_id

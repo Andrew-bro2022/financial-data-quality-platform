@@ -1,0 +1,7 @@
+rule,business_date,transaction_id,source_file,source_row,source_amount_minor,source_currency,source_status,target_file,target_row,target_amount_minor,target_currency,target_status,delta_minor
+AMOUNT_MISMATCH,2026-01-15,B,tests\fixtures\source.csv,2,5000,CAD,POSTED,tests\fixtures\target.csv,2,4500,CAD,POSTED,-500
+SOURCE_ONLY,2026-01-15,C,tests\fixtures\source.csv,3,2000,CAD,POSTED,,,,,,-2000
+COUNTERPART_EXCLUDED,2026-01-15,D,tests\fixtures\source.csv,4,3000,CAD,POSTED,,,,,,
+DUPLICATE_KEY,2026-01-15,D,,,,,,tests\fixtures\target.csv,3,3000,CAD,POSTED,
+DUPLICATE_KEY,2026-01-15,D,,,,,,tests\fixtures\target.csv,4,3000,CAD,POSTED,
+TARGET_ONLY,2026-01-15,F,,,,,,tests\fixtures\target.csv,6,2500,CAD,POSTED,2500

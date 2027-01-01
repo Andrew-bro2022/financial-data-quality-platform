@@ -1,0 +1,102 @@
+{
+  "environment": {
+    "system": "Windows-10-10.0.19045-SP0",
+    "architecture": "AMD64",
+    "logical_cpus": 16,
+    "python": "3.13.14",
+    "duckdb": "1.4.4",
+    "dbt-core": "1.10.15",
+    "dbt-duckdb": "1.10.1"
+  },
+  "seed": 20260115,
+  "business_date": "2026-01-15",
+  "seconds": {
+    "generation": 0.578,
+    "local_reconciliation": 2.9442,
+    "dbt_build_and_export": 11.8084
+  },
+  "input_sha256": {
+    "source": "a77be1d9d973c50150c9e341440c88f716c9c0491a6b62d82103dd452825910a",
+    "target": "81dd8c04b1ed5944cee778255750e096a75cff3410e010ae26d828247994e31e"
+  },
+  "injected_cases": {
+    "plus": 10,
+    "missing": 10,
+    "decimal": 10,
+    "multi": 10,
+    "currency": 10,
+    "status": 10,
+    "minus": 10,
+    "duplicate": 10,
+    "extra": 10,
+    "blank_id": 10
+  },
+  "expected_hits": 150,
+  "actual_hits": 150,
+  "differences": {
+    "unexpected": 0,
+    "missing": 0,
+    "dbt_unexpected": 0,
+    "dbt_missing": 0
+  },
+  "status": "FAIL",
+  "raw_rows": {
+    "source": 100000,
+    "target": 100020
+  },
+  "quarantined_rows": {
+    "source": 30,
+    "target": 50
+  },
+  "matched_keys": 99920,
+  "exception_keys": 90,
+  "unkeyed_rows": 10,
+  "rule_hits": {
+    "AMOUNT_MISMATCH": 30,
+    "COUNTERPART_EXCLUDED": 30,
+    "CURRENCY_MISMATCH": 10,
+    "DUPLICATE_KEY": 20,
+    "INVALID_AMOUNT": 10,
+    "INVALID_STATUS": 10,
+    "INVALID_TRANSACTION_ID": 10,
+    "SOURCE_ONLY": 10,
+    "STATUS_MISMATCH": 10,
+    "TARGET_ONLY": 10
+  },
+  "totals_minor": {
+    "CAD": {
+      "raw": {
+        "source": 9976962611,
+        "target": 9974505391,
+        "delta": -2457220
+      },
+      "comparable": {
+        "source": 9973584004,
+        "target": 9972412529,
+        "delta": -1171475
+      },
+      "quarantined": {
+        "source": 3378607,
+        "target": 2092862,
+        "delta": -1285745
+      }
+    },
+    "USD": {
+      "raw": {
+        "source": 9965774642,
+        "target": 9965479726,
+        "delta": -294916
+      },
+      "comparable": {
+        "source": 9961951819,
+        "target": 9961047052,
+        "delta": -904767
+      },
+      "quarantined": {
+        "source": 3822823,
+        "target": 4432674,
+        "delta": 609851
+      }
+    }
+  }
+}

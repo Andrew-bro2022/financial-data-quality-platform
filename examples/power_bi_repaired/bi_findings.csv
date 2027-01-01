@@ -1,0 +1,1 @@
+batch_id,rule,business_date,transaction_id,source_file,source_row,source_amount_minor,source_currency,source_status,target_file,target_row,target_amount_minor,target_currency,target_status,delta_minor

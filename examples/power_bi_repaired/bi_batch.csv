@@ -1,0 +1,2 @@
+business_date,batch_id,compared_keys,matched_keys,mismatched_keys,exception_keys,unkeyed_rows,batch_status
+2026-01-15,593f99ef9aee3e020d576636833baf7765bcef96ab24a0756159f411f05a326b,5,5,0,0,0,PASS
