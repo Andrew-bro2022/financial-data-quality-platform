@@ -160,7 +160,7 @@ def test_unkeyed_episodes_are_distinct(tmp_path):
 
 def test_rule_version_and_day_change_identity(tmp_path, monkeypatch):
     first = reports.run_batch(DAY, SOURCE, REPAIRED, tmp_path)
-    monkeypatch.setattr(reports.engine, "RULE_VERSION", "2")
+    monkeypatch.setattr(reports.engine, "RULE_VERSION", "test-upgrade")
     revised = reports.run_batch(DAY, SOURCE, REPAIRED, tmp_path)
     other = date(2026, 1, 16)
     mismatch = reports.run_batch(other, SOURCE, REPAIRED, tmp_path)

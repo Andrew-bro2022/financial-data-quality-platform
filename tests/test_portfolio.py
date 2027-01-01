@@ -3,10 +3,11 @@
 import csv
 import json
 import re
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote
 
-from financial_dq import ROOT, audit, benchmark, engine, reports
+from financial_dq import ROOT, audit, benchmark
 
 EXAMPLES = ROOT / "examples"
 
@@ -30,8 +31,12 @@ def test_curated_reports_and_power_bi_agree():
     assert repaired["resolved_from"] == [failed["run_id"]]
     assert repaired["resolved_count"] == failed["open_count"] == 5
     for report in (failed, repaired):
-        assert report["processing_version"] == reports.PROCESSING_VERSION
-        assert report["rule_version"] == engine.RULE_VERSION
+        assert report["identity"] == audit.fingerprint(
+            date.fromisoformat(report["business_date"]),
+            report["inputs"],
+            report["rule_version"],
+            report["processing_version"],
+        )
         for snapshot in report["inputs"].values():
             path = Path(snapshot["file"].replace("\\", "/"))
             assert not path.is_absolute()

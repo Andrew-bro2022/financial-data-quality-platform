@@ -107,6 +107,18 @@ def test_currency_mismatch(db, run):
     assert result["totals_minor"]["CAD"]["comparable"]["delta"] == -10
 
 
+@pytest.mark.parametrize("whitespace", ["\v", "\x85", "\u00a0\t"])
+def test_whitespace_only_ids_are_unkeyed(db, run, whitespace):
+    valid_id = f"{whitespace}A "
+    rows = [f"2026-01-15,{key},1,CAD,POSTED" for key in (whitespace, valid_id)]
+    result = run(rows, rows)
+    assert result["status"] == "FAIL"
+    assert result["rule_hits"] == {"INVALID_TRANSACTION_ID": 2}
+    assert result["unkeyed_rows_by_side"] == {"source": 1, "target": 1}
+    assert result["matched_keys"] == 1
+    assert db.sql("SELECT key_id FROM comparison").fetchall() == [(valid_id,)]
+
+
 @pytest.mark.parametrize(
     "row,rule,unkeyed,unsummable",
     [

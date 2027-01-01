@@ -8,7 +8,7 @@ import duckdb
 from . import models
 from .inputs import Snapshot, load_inputs
 
-RULE_VERSION = "1"
+RULE_VERSION = "2"
 SIDES = ("source", "target")
 POPULATIONS = ("raw", "comparable", "quarantined")
 

@@ -12,7 +12,7 @@ fields occupy one record. SHA-256 covers the exact bytes read, including line en
 | Required column | Interpretation | Row rule |
 | --- | --- | --- |
 | `business_date` | Real calendar date in YYYY-MM-DD format equal to the requested day | INVALID_BUSINESS_DATE |
-| `transaction_id` | Nonblank, case-sensitive text. Preserve leading zeros and original spacing. | INVALID_TRANSACTION_ID |
+| `transaction_id` | Case-sensitive text with at least one non-whitespace character. Preserve leading zeros and original spacing. | INVALID_TRANSACTION_ID |
 | `amount_minor` | ASCII digits with optional leading minus, within signed 64-bit range | INVALID_AMOUNT |
 | `currency` | CAD or USD | INVALID_CURRENCY |
 | `status` | POSTED or REVERSED | INVALID_STATUS |
@@ -23,6 +23,9 @@ leaves the row unkeyed. Such records are counted by side and data row, and any o
 causes FAIL. Missing fields never acquire a default transaction value. A reversed
 transaction already carries its sign. Decimal points, plus signs, scientific notation
 and surrounding whitespace invalidate an amount.
+
+Rule version 2 treats Unicode White_Space characters as whitespace in transaction IDs.
+Published examples retain their original rule version and batch identity.
 
 ## Isolation and comparison
 
