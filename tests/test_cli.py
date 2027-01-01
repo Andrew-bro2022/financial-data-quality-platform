@@ -99,6 +99,40 @@ def test_demo(tmp_path):
     assert len(state["issues"]) == 5
 
 
+def test_invalid_utf8_preserves_last_pass(tmp_path):
+    run_root = tmp_path / "runs"
+    source = ROOT / FIXTURES / "source.csv"
+    target = tmp_path / "target.csv"
+    valid_bytes = source.read_bytes()
+    target.write_bytes(valid_bytes)
+    args = ("reconcile", "--date", "2026-01-15", "--source", str(source), "--target", str(target))
+
+    baseline = invoke(run_root, *args)
+    assert baseline.returncode == 0, baseline.stderr
+    published, baseline_summary = report(baseline.stdout.strip())
+    assert baseline_summary["status"] == "PASS"
+    summary_path = published / "summary.json"
+    original_summary = summary_path.read_bytes()
+
+    target.write_bytes(valid_bytes + b"\xff")
+    invalid = invoke(run_root, *args)
+    assert invalid.returncode == 2, invalid.stderr
+    assert "target snapshot" in invalid.stderr
+    assert "utf-8" in invalid.stderr
+    _, error_summary = report(invalid.stdout.strip())
+    assert error_summary["status"] == "ERROR"
+
+    history = invoke(run_root, "history", "--date", "2026-01-15")
+    assert history.returncode == 0, history.stderr
+    ledger = json.loads(history.stdout)
+    assert ledger["last_pass"] == baseline_summary["run_id"]
+    assert [attempt["status"] for attempt in ledger["attempts"]] == ["PASS", "ERROR"]
+    recorded_error = ledger["attempts"][-1]
+    assert recorded_error["run_id"] == error_summary["run_id"]
+    assert recorded_error["error"] == error_summary["error"]
+    assert summary_path.read_bytes() == original_summary
+
+
 def test_bad_request_date(tmp_path):
     process = invoke(tmp_path, "reconcile", "--date", "20260115", "--source", "s", "--target", "t")
     assert process.returncode == 2
